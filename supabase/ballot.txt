@@ -1,0 +1,201 @@
+# Ballot source for supabase/seed.sql — run `node scripts/make-seed.mjs` after editing.
+#
+#   ## Section title            starts a section
+#   > text                      section description (optional)
+#   # Category | first | second starts a category; points for 1st and 2nd pick
+#   ? text                      category blurb (optional)
+#   Nominee – Detail            one nominee per line ("–" or " - " separates the detail)
+
+## The Big Six
+> The headliners. Biggest points on the board.
+
+# Best Supporting Actress | 40 | 20
+Elle Fanning – Sentimental Value
+Inga Ibsdotter Lilleaas – Sentimental Value
+Amy Madigan – Weapons
+Wunmi Mosaku – Sinners
+Teyana Taylor – One Battle After Another
+
+# Best Supporting Actor | 40 | 20
+Benicio del Toro – One Battle After Another
+Jacob Elordi – Frankenstein
+Delroy Lindo – Sinners
+Sean Penn – One Battle After Another
+Stellan Skarsgård – Sentimental Value
+
+# Best Actress | 60 | 30
+Jessie Buckley – Hamnet
+Rose Byrne – If I Had Legs I'd Kick You
+Kate Hudson – Song Sung Blue
+Renate Reinsve – Sentimental Value
+Emma Stone – Bugonia
+
+# Best Actor | 60 | 30
+Timothée Chalamet – Marty Supreme
+Leonardo DiCaprio – One Battle After Another
+Ethan Hawke – Blue Moon
+Michael B. Jordan – Sinners
+Wagner Moura – The Secret Agent
+
+# Best Director | 60 | 30
+Paul Thomas Anderson – One Battle After Another
+Ryan Coogler – Sinners
+Josh Safdie – Marty Supreme
+Joachim Trier – Sentimental Value
+Chloé Zhao – Hamnet
+
+# Best Picture | 80 | 40
+Bugonia
+F1
+Frankenstein
+Hamnet
+Marty Supreme
+One Battle After Another
+The Secret Agent
+Sentimental Value
+Sinners
+Train Dreams
+
+## The Categories Where You'll Find All The Blockbusters (Typically)
+
+# Best Animated Feature | 40 | 20
+Arco
+Elio
+KPop Demon Hunters
+Little Amélie or the Character of Rain
+Zootopia 2
+
+# Best Visual Effects | 20 | 10
+Avatar: Fire and Ash
+F1
+Jurassic World Rebirth
+The Lost Bus
+Sinners
+
+# Best Sound | 20 | 10
+? This award was combined in 2020 from two previous categories, "Best Sound Design" and "Best Sound Mixing". The award used to go to the studio sound departments until a rule change in 1969 said it should be awarded to the production sound mixers, re-recording mixers, and supervising sound editors of the winning film.
+F1
+Frankenstein
+One Battle After Another
+Sinners
+Sirât
+
+# Best Original Song | 20 | 10
+? Best Original Song must be written specifically for the movie and has to be heard within the film or as the first song in the end credits. It is presented to the songwriters, whereas the performers of a song are not credited with the Academy Award unless they contributed either to music, lyrics, or both in their own right.
+"Dear Me" – Diane Warren: Relentless
+"Golden" – KPop Demon Hunters
+"I Lied To You" – Sinners
+"Sweet Dreams Of Joy" – Viva Verdi!
+"Train Dreams" – Train Dreams
+
+## The Artisanal, Farm-to-Table, Craft Categories
+
+# Best Original Screenplay | 40 | 20
+? A screenplay is the script of a movie. It includes story, dialogue, and basic descriptions of the action in each scene. This award was originally called "Best Story". Screenplays in this category are not based on any previously published material.
+Blue Moon
+It Was Just an Accident
+Marty Supreme
+Sentimental Value
+Sinners
+
+# Best Adapted Screenplay | 40 | 20
+? Screenplays in this category are adapted from another source (any play, novel, short story, comic book, TV series, or other films). All sequels are considered adaptations, since the sequel is based on the original story. Prior to its current name, the award was known as the "Academy Award for Best Screenplay Based On Material From Another Medium".
+Bugonia
+Frankenstein
+Hamnet
+One Battle After Another
+Train Dreams
+
+# Best Cinematography | 30 | 15
+? Cinematography encompasses most visual elements of a movie, including camera movement, color grading, shot composition, lighting, etc.
+Frankenstein
+Marty Supreme
+One Battle After Another
+Sinners
+Train Dreams
+
+# Best Casting | 20 | 10
+? Announced in February 2024, the Academy Award for Best Achievement in Casting is a new category debuting this year, the first time a new discipline has been added since Best Animated Feature in 2001. This award honors the artistic and logistical skill required from casting directors in selecting actors, building ensemble chemistry, and discovering new talent, rather than just recognizing a singular acting performance.
+Hamnet
+Marty Supreme
+One Battle After Another
+The Secret Agent
+Sinners
+
+# Best Production Design | 20 | 10
+? Production design is interior and exterior set design; they are responsible for the visual look of the settings. They work with the director and cinematographer to select locations, sets, and style that visually tell the story. The award was formerly known as “Best Art Direction”.
+Frankenstein
+Hamnet
+Marty Supreme
+One Battle After Another
+Sinners
+
+# Best Original Score | 20 | 10
+? This award goes to the best substantial body of music in the form of dramatic underscoring written specifically for the film. Some pre-existing music is allowed, but a contending film must include a minimum of original music. This minimum since 2021 is established as 35% of the music, which is raised to 80% for sequels and franchise films.
+Bugonia
+Frankenstein
+Hamnet
+One Battle After Another
+Sinners
+
+# Best Makeup & Hairstyling | 20 | 10
+? Traditionally, three films have been nominated each year with exceptions in the early 1980s and 2002 when there were only two nominees; in 1999, when there were four nominees. Beginning with the 92nd Academy Awards in 2020, five films were nominated.
+Frankenstein
+Kokuho
+Sinners
+The Smashing Machine
+The Ugly Stepsister
+
+# Best Costume Design | 20 | 10
+? Traditionally, three films have been nominated each year with exceptions in the early 1980s and 2002 when there were only two nominees; in 1999, when there were four nominees. Beginning with the 92nd Academy Awards in 2020, five films were nominated.
+Avatar: Fire and Ash
+Frankenstein
+Hamnet
+Marty Supreme
+Sinners
+
+# Best Film Editing | 30 | 15
+? Film editors edit shot sequences together to form a storyline. They usually work closely with the director. For 33 consecutive years, 1981 to 2013, every Best Picture winner had also been nominated for the Film Editing Oscar, and about two thirds of the Best Picture winners have also won for Film Editing.
+F1
+Marty Supreme
+One Battle After Another
+Sentimental Value
+Sinners
+
+# Best International Film | 40 | 20
+? The Academy Award for Best International Feature Film was previously known as Best Foreign Language Film, and the name was changed in 2019. It was argued that the use of the term "Foreign" was "outdated within the global filmmaking community", and that the new name "better represents this category, and promotes a positive and inclusive view of filmmaking, and the art of film as a universal experience". Animated and documentary films would also be permitted in this category.
+The Secret Agent – Brazil
+It Was Just an Accident – France
+Sentimental Value – Norway
+Sirât – Spain
+The Voice of Hind Rajab – Tunisia
+
+## Let's Be Honest, You're Rolling The Dice For These Categories
+
+# Best Animated Short | 10 | 5
+Butterfly
+Forevergreen
+The Girl Who Cried Pearls
+Retirement Plan
+The Three Sisters
+
+# Best Live-Action Short | 10 | 5
+Butcher's Stain
+A Friend of Dorothy
+Jane Austen's Period Drama
+The Singers
+Two People Exchanging Saliva
+
+# Best Documentary Short | 10 | 5
+All the Empty Rooms
+Armed Only With a Camera: The Life and Death of Brent Renaud
+Children No More: Were and Are Gone
+The Devil Is Busy
+Perfectly a Strangeness
+
+# Best Documentary Feature | 10 | 5
+The Alabama Solution
+Come See Me in the Good Light
+Cutting Through Rocks
+Mr. Nobody Against Putin
+The Perfect Neighbor
