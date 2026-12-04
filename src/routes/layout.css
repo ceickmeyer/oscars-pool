@@ -1,52 +1,97 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/jost';
 @plugin '@tailwindcss/forms';
 
 @theme {
-	/* AYU Dark base palette */
-	--color-ayu-bg: #0a0e14;
-	--color-ayu-surface: #0d1520;
-	--color-ayu-surface2: #13203a;
-	--color-ayu-border: #1a2e44;
-	--color-ayu-muted: #4a6272;
-	--color-ayu-text: #b3b1ad;
-	--color-ayu-gold: #e6b450;
-	--color-ayu-silver: #8ba0b4;
-	--color-ayu-bronze: #c87941;
-	--color-ayu-blue: #39bae6;
-	--color-ayu-green: #91b362;
-	--color-ayu-purple: #cba6f7;
-	--color-ayu-red: #f07178;
+	/*
+	 * Academy palette (oscars.org brand page): gold gradient #F3E09C → #BEA260,
+	 * red #801B1D, charcoal #55565A, black, white. The token names are the
+	 * ones inherited from dles (ayu-*) so every page restyles from here.
+	 */
+	/*
+	 * Type scale one step up from Tailwind's default: the app is read on a
+	 * phone across a dark room. Spacing is untouched, only text grows.
+	 */
+	--text-xs: 0.875rem; /* 14px (default 12) */
+	--text-xs--line-height: 1.35;
+	--text-sm: 1rem; /* 16px (default 14) */
+	--text-sm--line-height: 1.4;
+	--text-base: 1.125rem; /* 18px (default 16) */
+	--text-base--line-height: 1.5;
+	--text-lg: 1.3125rem; /* 21px */
+	--text-xl: 1.5rem; /* 24px */
+	--text-2xl: 1.75rem; /* 28px */
+	--text-3xl: 2.125rem; /* 34px */
 
-	/* Remap zinc scale → AYU dark palette so existing classes just work */
-	--color-zinc-950: #0a0e14;
-	--color-zinc-900: #0d1520;
-	--color-zinc-800: #13203a;
-	--color-zinc-700: #1a2e44;
-	--color-zinc-600: #244060;
-	--color-zinc-500: #4a6272;
-	--color-zinc-400: #7a9ab4;
-	--color-zinc-300: #b3b1ad;
-	--color-zinc-200: #cccac2;
-	--color-zinc-100: #e8e6e0;
+	/* Restrained corners: cards and buttons read as engraved plates, not bubbles */
+	--radius-sm: 0.125rem; /* 2px */
+	--radius-md: 0.1875rem; /* 3px */
+	--radius-lg: 0.25rem; /* 4px (default 8) */
+	--radius-xl: 0.3125rem; /* 5px (default 12) */
+	--radius-2xl: 0.375rem; /* 6px (default 16) */
 
-	/* Remap amber → AYU gold */
-	--color-amber-400: #e6b450;
-	--color-amber-300: #ffd06e;
-	--color-amber-700: #c87941;
-	--color-amber-900: #2a1a08;
+	--font-sans: 'Jost Variable', 'Futura PT', Futura, 'Trebuchet MS', sans-serif;
 
-	/* Green overrides for submitted state */
-	--color-green-400: #91b362;
-	--color-green-700: #3a5c28;
-	--color-green-900: #1a2e14;
+	--color-ayu-bg: #000000;
+	--color-ayu-surface: #0f0f10;
+	--color-ayu-surface2: #1c1c1e;
+	--color-ayu-border: #2e2e31;
+	--color-ayu-muted: #a2a3a8; /* charcoal, lifted so it reads on black */
+	--color-ayu-text: #e6e2d6;
+	--color-ayu-gold: #d6bd78; /* between light and dark gold: solid text and borders */
+	--color-ayu-silver: #c4c5c9;
+	--color-ayu-bronze: #a8794a;
+	--color-ayu-blue: #ece7d9; /* links: warm white */
+	--color-ayu-green: #f3e09c; /* success: light gold */
+	--color-ayu-purple: #d49a95; /* lock: soft red-carpet rose */
+	--color-ayu-red: #d0464c; /* errors, hearts: carpet red, brightened for black */
 
-	/* Red */
-	--color-red-400: #f07178;
+	/* Neutral greys (Academy charcoal family) */
+	--color-zinc-950: #000000;
+	--color-zinc-900: #0f0f10;
+	--color-zinc-800: #1c1c1e;
+	--color-zinc-700: #2e2e31;
+	--color-zinc-600: #55565a;
+	--color-zinc-500: #8b8c91;
+	--color-zinc-400: #b0b1b5;
+	--color-zinc-300: #c9c7c0;
+	--color-zinc-200: #e0ddd4;
+	--color-zinc-100: #f4f1e8;
+
+	/* "Highlight card" background = red carpet */
+	--color-amber-900: #801b1d;
+
+	/* Submitted/success card background */
+	--color-green-900: #1d1809;
 }
 
 body {
 	background-color: var(--color-ayu-bg);
 	color: var(--color-ayu-text);
+	font-family: var(--font-sans);
+	/* Jost's regular weight is thin at small sizes on black */
+	font-weight: 450;
+	-webkit-font-smoothing: antialiased;
+}
+
+/* Unlayered, so it beats Tailwind's utilities: gold fills use the Academy gradient. */
+.bg-ayu-gold {
+	background-image: linear-gradient(135deg, #f3e09c 0%, #bea260 100%);
+}
+
+.text-gold-gradient {
+	background-image: linear-gradient(135deg, #f3e09c 0%, #bea260 100%);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+}
+
+/* Wide-tracked uppercase headings, Academy style */
+h1,
+h2 {
+	text-transform: uppercase;
+	letter-spacing: 0.14em;
+	font-weight: 500;
 }
 
 @keyframes bar-rise {

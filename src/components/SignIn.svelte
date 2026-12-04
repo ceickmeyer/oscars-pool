@@ -97,7 +97,9 @@
 </script>
 
 {#if mounted}
-	<div class="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+	<div
+		class="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+	>
 		<div class="w-full max-w-sm rounded-2xl border border-ayu-border bg-ayu-surface p-6 shadow-2xl">
 			<p class="mb-1 text-center text-4xl">🏆</p>
 			{#if step === 'name'}
@@ -191,7 +193,8 @@
 							step = 'name';
 							error = '';
 						}}
-						class="mt-2 w-full py-2 text-xs text-ayu-muted hover:text-white">← Different name</button
+						class="mt-2 w-full py-2 text-xs text-ayu-muted hover:text-white"
+						>← Different name</button
 					>
 				</form>
 			{/if}

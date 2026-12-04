@@ -28,7 +28,8 @@ export async function fireConfetti() {
 	}
 	if (typeof confetti === 'undefined') return;
 	const count = 200;
-	const defaults = { origin: { y: 0.7 } };
+	// Academy gold, white and red-carpet red
+	const defaults = { origin: { y: 0.7 }, colors: ['#f3e09c', '#bea260', '#ffffff', '#801b1d'] };
 
 	function fire(ratio: number, opts: object) {
 		confetti(Object.assign({}, defaults, opts, { particleCount: Math.floor(count * ratio) }));

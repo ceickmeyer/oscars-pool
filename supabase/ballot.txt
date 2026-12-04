@@ -5,6 +5,7 @@
 #   # Category | first | second starts a category; points for 1st and 2nd pick
 #   ? text                      category blurb (optional)
 #   Nominee – Detail            one nominee per line ("–" or " - " separates the detail)
+#   @ Category name             (after all sections) ceremony order, first presented first
 
 ## The Big Six
 > The headliners. Biggest points on the board.
@@ -199,3 +200,30 @@ Come See Me in the Good Light
 Cutting Through Rocks
 Mr. Nobody Against Putin
 The Perfect Neighbor
+
+# Typical ceremony order. The Academy changes it every year and doesn't publish it
+# in advance; the host can override "up next" live from the Host page.
+@ Best Supporting Actress
+@ Best Animated Short
+@ Best Animated Feature
+@ Best Original Screenplay
+@ Best Adapted Screenplay
+@ Best Supporting Actor
+@ Best Makeup & Hairstyling
+@ Best Costume Design
+@ Best Production Design
+@ Best Live-Action Short
+@ Best Documentary Short
+@ Best Documentary Feature
+@ Best International Film
+@ Best Visual Effects
+@ Best Sound
+@ Best Casting
+@ Best Cinematography
+@ Best Film Editing
+@ Best Original Song
+@ Best Original Score
+@ Best Director
+@ Best Actor
+@ Best Actress
+@ Best Picture

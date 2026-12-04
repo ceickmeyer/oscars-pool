@@ -80,6 +80,11 @@ insert into oscars_settings (id) values (1) on conflict (id) do nothing;
 
 -- Column migrations (safe to re-run on existing tables)
 alter table oscars_players add column if not exists ballot_complete_at timestamptz;
+-- Guessed order categories are presented in on the night (host can override live).
+alter table oscars_categories add column if not exists ceremony_order integer not null default 0;
+-- The category the host says is being presented next; null = first unannounced by ceremony_order.
+alter table oscars_settings add column if not exists up_next_category_id integer
+  references oscars_categories(id) on delete set null;
 
 -- Chat. player_id null = a system line (kind says which: join, ballot, winner, lock).
 create table if not exists oscars_messages (

@@ -9,6 +9,7 @@ const q = (s) => (s == null ? 'null' : `'${s.replace(/'/g, "''")}'`);
 const sections = [];
 let section = null;
 let category = null;
+const ceremony = [];
 
 for (const raw of src.split('\n')) {
 	const line = raw.trim();
@@ -16,6 +17,8 @@ for (const raw of src.split('\n')) {
 	if (line.startsWith('## ')) {
 		section = { title: line.slice(3).trim(), description: null, categories: [] };
 		sections.push(section);
+	} else if (line.startsWith('@ ')) {
+		ceremony.push(line.slice(2).trim());
 	} else if (line.startsWith('> ')) {
 		section.description = line.slice(2).trim();
 	} else if (line.startsWith('# ')) {
@@ -61,9 +64,24 @@ ${c.nominees.map((n, i) => `  ((select id from c), ${q(n.name)}, ${q(n.detail)},
 `;
 	}
 });
+const allCats = sections.flatMap((s) => s.categories.map((c) => c.name));
+const unknown = ceremony.filter((n) => !allCats.includes(n));
+if (unknown.length) throw new Error(`Ceremony order names no category: ${unknown.join(', ')}`);
+const missing = allCats.filter((n) => !ceremony.includes(n));
+if (missing.length) console.warn(`Not in ceremony order (go last): ${missing.join(', ')}`);
+sql += '\n-- Ceremony order\n';
+allCats.forEach((n) => {
+	const i = ceremony.indexOf(n);
+	sql += `update oscars_categories set ceremony_order = ${i < 0 ? 999 : i + 1} where name = ${q(n)};\n`;
+});
 sql += '\ncommit;\n';
 
 writeFileSync(new URL('../supabase/seed.sql', import.meta.url), sql);
+const schema = readFileSync(new URL('../supabase/schema.sql', import.meta.url), 'utf8');
+writeFileSync(
+	new URL('../supabase/setup.sql', import.meta.url),
+	`-- schema.sql + seed.sql in one paste for the Supabase SQL editor.\n\n${schema}\n${sql}`
+);
 const cats = sections.flatMap((s) => s.categories);
 console.log(
 	`${sections.length} sections, ${cats.length} categories, ${cats.reduce((n, c) => n + c.nominees.length, 0)} nominees, ${cats.reduce((n, c) => n + c.first + c.second, 0)} points possible`

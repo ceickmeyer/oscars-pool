@@ -13,6 +13,8 @@ export interface Category {
 	points_first: number;
 	points_second: number;
 	display_order: number;
+	/** Guessed presentation order on the night. */
+	ceremony_order: number;
 }
 
 export interface Nominee {
@@ -39,6 +41,8 @@ export interface Winner {
 export interface Settings {
 	ceremony_title: string;
 	lock_at: string | null;
+	/** Host's live override of what's being presented next. */
+	up_next_category_id: number | null;
 }
 
 export interface CategoryWithNominees extends Category {
@@ -59,6 +63,8 @@ export interface SessionPlayer {
 	id: string;
 	name: string;
 	isAdmin: boolean;
+	/** Pressed "Submit ballot" (ballot_complete_at set). */
+	submitted: boolean;
 }
 
 export interface Standing {
@@ -76,6 +82,8 @@ export interface Standing {
 	complete: number;
 	/** Points from the most recently announced category, or null before any. */
 	lastDelta: number | null;
+	/** Places gained (+) or lost (-) with the latest winner; null before any. */
+	movement: number | null;
 	isMe: boolean;
 }
 

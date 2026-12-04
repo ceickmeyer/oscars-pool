@@ -21,6 +21,7 @@
 
 	const SYSTEM_STYLE: Record<string, { line: string; color: string; bold: boolean }> = {
 		winner: { line: 'bg-ayu-gold/40', color: 'var(--color-ayu-gold)', bold: true },
+		leader: { line: 'bg-ayu-gold/70', color: '#f3e09c', bold: true },
 		lock: { line: 'bg-ayu-purple/40', color: 'var(--color-ayu-purple)', bold: true },
 		ballot: { line: 'bg-ayu-green/40', color: 'var(--color-ayu-green)', bold: false },
 		undo: { line: 'bg-ayu-border', color: 'var(--color-ayu-muted)', bold: false },
@@ -94,9 +95,18 @@
 		}
 	}
 
+	// Catch up on messages missed while the phone slept or the socket dropped.
+	let hiddenAt = 0;
+	function onVisibility() {
+		if (document.hidden) hiddenAt = Date.now();
+		else if (hiddenAt && Date.now() - hiddenAt > 3000) load();
+	}
+
 	onMount(async () => {
 		open = window.innerWidth >= 1024;
+		document.addEventListener('visibilitychange', onVisibility);
 		await load();
+		let subscribedOnce = false;
 		channel = supabase
 			.channel('oscars-chat')
 			.on(
@@ -113,10 +123,16 @@
 					scrollToBottom();
 				}
 			)
-			.subscribe();
+			.subscribe((status) => {
+				if (status !== 'SUBSCRIBED') return;
+				if (subscribedOnce) load();
+				subscribedOnce = true;
+			});
 	});
 
 	onDestroy(() => {
+		if (typeof document !== 'undefined')
+			document.removeEventListener('visibilitychange', onVisibility);
 		channel?.unsubscribe();
 	});
 </script>

@@ -11,14 +11,15 @@ export const handle: Handle = async ({ event, resolve }) => {
 		// an admin flag flipped in the database takes effect without re-login.
 		const { data } = await db()
 			.from('oscars_players')
-			.select('id, name, is_admin')
+			.select('id, name, is_admin, ballot_complete_at')
 			.eq('id', id)
 			.maybeSingle();
 		if (data) {
 			event.locals.player = {
 				id: data.id,
 				name: data.name,
-				isAdmin: data.is_admin || isAdminName(data.name)
+				isAdmin: data.is_admin || isAdminName(data.name),
+				submitted: data.ballot_complete_at != null
 			};
 		} else {
 			clearSession(event.cookies);

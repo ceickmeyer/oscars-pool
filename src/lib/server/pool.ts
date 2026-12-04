@@ -11,15 +11,18 @@ import type {
 	Pick,
 	Section,
 	Settings,
-	Standing,
 	Winner
 } from '$lib/types';
 
 export async function loadSettings(): Promise<Settings> {
 	const row = must(
-		await db().from('oscars_settings').select('ceremony_title, lock_at').eq('id', 1).maybeSingle()
+		await db()
+			.from('oscars_settings')
+			.select('ceremony_title, lock_at, up_next_category_id')
+			.eq('id', 1)
+			.maybeSingle()
 	) as Settings | null;
-	return row ?? { ceremony_title: 'The Oscars Pool', lock_at: null };
+	return row ?? { ceremony_title: 'The Oscars Pool', lock_at: null, up_next_category_id: null };
 }
 
 export function isLocked(settings: Settings, now = Date.now()) {
@@ -74,12 +77,21 @@ export async function loadPicks(playerId: string): Promise<Pick[]> {
 }
 
 export async function loadAllPicks() {
-	const rows = must(
-		await db()
-			.from('oscars_picks')
-			.select('player_id, category_id, first_id, second_id, favorite_id')
-			.range(0, 9999)
-	) as (Pick & { player_id: string })[];
+	// Paged: Supabase returns at most 1000 rows per request, and 24 categories
+	// x 42 players is already past that, which would silently drop picks.
+	const rows: (Pick & { player_id: string })[] = [];
+	for (let from = 0; ; from += 1000) {
+		const page = must(
+			await db()
+				.from('oscars_picks')
+				.select('player_id, category_id, first_id, second_id, favorite_id')
+				.order('player_id')
+				.order('category_id')
+				.range(from, from + 999)
+		) as (Pick & { player_id: string })[];
+		rows.push(...page);
+		if (page.length < 1000) break;
+	}
 	const byPlayer = new Map<string, Map<number, Pick>>();
 	for (const r of rows) {
 		if (!byPlayer.has(r.player_id)) byPlayer.set(r.player_id, new Map());
@@ -117,12 +129,24 @@ export async function postSystem(kind: string, content: string) {
 		.insert({ player_id: null, player_name: '__system__', kind, content: content.slice(0, 500) });
 }
 
-export async function loadStandings(viewerId: string | null): Promise<{
-	standings: Standing[];
-	latest: { category: Category; nominees: Nominee[] } | null;
-	announced: number;
-	total: number;
-}> {
+/**
+ * The category being presented next: the host's override if it is still
+ * unannounced, otherwise the first unannounced one in ceremony order.
+ */
+export function upNextId(
+	categories: Category[],
+	byCat: Map<number, Set<number>>,
+	override: number | null
+): number | null {
+	if (override != null && !byCat.has(override) && categories.some((c) => c.id === override))
+		return override;
+	const next = categories
+		.filter((c) => !byCat.has(c.id))
+		.sort((a, b) => a.ceremony_order - b.ceremony_order || a.display_order - b.display_order)[0];
+	return next?.id ?? null;
+}
+
+export async function loadStandings(viewerId: string | null) {
 	const [players, ballot, winners, picksByPlayer] = await Promise.all([
 		loadPlayers(),
 		loadBallot(),
@@ -149,7 +173,11 @@ export async function loadStandings(viewerId: string | null): Promise<{
 				}
 			: null,
 		announced: byCat.size,
-		total: ballot.categories.length
+		total: ballot.categories.length,
+		players,
+		picksByPlayer,
+		byCat,
+		ballot
 	};
 }
 
@@ -157,7 +185,10 @@ export async function loadStandings(viewerId: string | null): Promise<{
 export async function categoryMovers(cat: Category, winners: Set<number>) {
 	const [players, picksByPlayer] = await Promise.all([loadPlayers(), loadAllPicks()]);
 	return players
-		.map((p) => ({ name: p.name, pts: pickScore(cat, picksByPlayer.get(p.id)?.get(cat.id), winners) }))
+		.map((p) => ({
+			name: p.name,
+			pts: pickScore(cat, picksByPlayer.get(p.id)?.get(cat.id), winners)
+		}))
 		.filter((m) => m.pts > 0)
 		.sort((a, b) => b.pts - a.pts || a.name.localeCompare(b.name));
 }
@@ -165,4 +196,24 @@ export async function categoryMovers(cat: Category, winners: Set<number>) {
 export function ballotComplete(categories: Category[], picks: Pick[]) {
 	const m = new Map(picks.map((p) => [p.category_id, p]));
 	return categories.every((c) => isComplete(m.get(c.id)));
+}
+
+/** Who is in first place given a set of winners (ties share it), or null if nobody has points. */
+export function leadersFor(
+	players: { id: string; name: string }[],
+	categories: Category[],
+	picksByPlayer: Map<string, Map<number, Pick>>,
+	byCat: Map<number, Set<number>>
+) {
+	const scores = players.map((p) => ({
+		id: p.id,
+		name: p.name,
+		score: categories.reduce(
+			(s, c) => s + pickScore(c, picksByPlayer.get(p.id)?.get(c.id), byCat.get(c.id)),
+			0
+		)
+	}));
+	const top = Math.max(0, ...scores.map((s) => s.score));
+	if (top === 0) return null;
+	return { score: top, players: scores.filter((s) => s.score === top) };
 }

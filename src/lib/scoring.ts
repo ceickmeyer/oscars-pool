@@ -25,6 +25,22 @@ export function isComplete(pick: Pick | undefined) {
 	return !!pick && pick.first_id != null && pick.second_id != null;
 }
 
+/**
+ * Rank movement from the latest winner: each row's rank now vs its rank on
+ * (score - lastDelta) among the same rows. Call after ranking.
+ */
+export function withMovement<
+	T extends { score: number; rank: number; lastDelta: number | null; movement: number | null }
+>(rows: T[]) {
+	const prev = rows.map((r) => ({ r, s: r.score - (r.lastDelta ?? 0) })).sort((a, b) => b.s - a.s);
+	const prevRank = new Map<T, number>();
+	prev.forEach((x, i) => {
+		prevRank.set(x.r, i > 0 && prev[i - 1].s === x.s ? prevRank.get(prev[i - 1].r)! : i + 1);
+	});
+	for (const r of rows) r.movement = r.lastDelta === null ? null : prevRank.get(r)! - r.rank;
+	return rows;
+}
+
 /** Standard competition ranking (1, 2, 2, 4) on score, ties share a rank. */
 export function rankStandings<T extends { score: number; rank: number }>(rows: T[]) {
 	rows.forEach((r, i) => {
@@ -75,11 +91,12 @@ export function computeStandings(opts: {
 			favoritesWon,
 			complete,
 			lastDelta,
+			movement: null,
 			isMe: p.id === viewerId
 		};
 	});
 	rows.sort((a, b) => b.score - a.score || b.ceiling - a.ceiling || a.name.localeCompare(b.name));
-	return rankStandings(rows);
+	return withMovement(rankStandings(rows));
 }
 
 export function ordinal(n: number) {
