@@ -70,7 +70,7 @@
 					{#if winners}
 						<span
 							class="rounded-sm px-2 py-0.5 text-xs font-bold {pts > 0
-								? 'bg-ayu-gold text-ayu-bg'
+								? 'bg-ayu-gold text-black'
 								: 'bg-ayu-surface2 text-ayu-muted'}">+{pts}</span
 						>
 					{/if}

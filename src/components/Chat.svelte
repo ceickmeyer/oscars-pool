@@ -21,7 +21,7 @@
 
 	const SYSTEM_STYLE: Record<string, { line: string; color: string; bold: boolean }> = {
 		winner: { line: 'bg-ayu-gold/40', color: 'var(--color-ayu-gold)', bold: true },
-		leader: { line: 'bg-ayu-gold/70', color: '#f3e09c', bold: true },
+		leader: { line: 'bg-ayu-gold/70', color: 'var(--color-ayu-gold-light)', bold: true },
 		lock: { line: 'bg-ayu-purple/40', color: 'var(--color-ayu-purple)', bold: true },
 		ballot: { line: 'bg-ayu-green/40', color: 'var(--color-ayu-green)', bold: false },
 		undo: { line: 'bg-ayu-border', color: 'var(--color-ayu-muted)', bold: false },
@@ -180,7 +180,7 @@
 								</div>
 								<div
 									class="max-w-[85%] rounded-2xl px-3 py-2 text-sm wrap-break-word {mine
-										? 'rounded-br-sm bg-ayu-gold text-ayu-bg'
+										? 'rounded-br-sm bg-ayu-gold text-black'
 										: 'rounded-bl-sm bg-ayu-surface2 text-white'}"
 								>
 									{#each parseContent(msg.content) as seg, si (si)}
@@ -232,7 +232,7 @@
 							type="submit"
 							disabled={!draft.trim() || sending}
 							aria-label="Send"
-							class="rounded-lg bg-ayu-gold px-3 py-1.5 text-sm font-bold text-ayu-bg transition hover:brightness-110 disabled:opacity-40"
+							class="rounded-lg bg-ayu-gold px-3 py-1.5 text-sm font-bold text-black transition hover:brightness-110 disabled:opacity-40"
 							>↑</button
 						>
 					</form>
@@ -245,13 +245,13 @@
 
 	<button
 		onclick={toggle}
-		class="relative flex h-12 w-12 items-center justify-center rounded-full bg-ayu-gold text-ayu-bg shadow-lg transition hover:brightness-110"
+		class="relative flex h-12 w-12 items-center justify-center rounded-full bg-ayu-gold text-black shadow-lg transition hover:brightness-110"
 		aria-label="Toggle chat"
 	>
 		<span class="text-xl">{open ? '×' : '💬'}</span>
 		{#if !open && unread > 0}
 			<span
-				class="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-ayu-red text-xs font-bold text-white"
+				class="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-ayu-red text-xs font-bold text-[#fff]"
 			>
 				{unread > 9 ? '9+' : unread}
 			</span>

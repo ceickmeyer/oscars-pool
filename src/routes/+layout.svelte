@@ -159,6 +159,26 @@
 		await invalidateAll();
 	}
 
+	// ── Light / dark theme (app.html applies the saved one before paint) ─────
+	let theme = $state<'dark' | 'light'>('dark');
+	onMount(() => {
+		theme = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+	});
+	function toggleTheme() {
+		theme = theme === 'light' ? 'dark' : 'light';
+		const root = document.documentElement;
+		if (theme === 'light') root.dataset.theme = 'light';
+		else delete root.dataset.theme;
+		document
+			.querySelector('meta[name=theme-color]')
+			?.setAttribute('content', theme === 'light' ? '#f6f2e8' : '#000000');
+		try {
+			localStorage.setItem('theme', theme);
+		} catch {
+			// private mode: the choice just won't stick
+		}
+	}
+
 	// Until your ballot is submitted (or ballots lock) the ballot is all there is.
 	const boardOpen = $derived(!!data.player && (data.player.submitted || data.locked));
 	const links = $derived([
@@ -205,6 +225,38 @@
 				{/if}
 			</div>
 			<div class="flex shrink-0 items-center gap-1.5">
+				<button
+					onclick={toggleTheme}
+					class="flex h-7 w-7 items-center justify-center rounded-sm border border-ayu-border text-ayu-muted transition hover:border-ayu-gold/50 hover:text-ayu-gold"
+					aria-label={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
+					title={theme === 'light' ? 'Dark theme' : 'Light theme'}
+				>
+					{#if theme === 'light'}
+						<!-- moon -->
+						<svg
+							viewBox="0 0 24 24"
+							class="h-4 w-4"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></svg
+						>
+					{:else}
+						<!-- sun -->
+						<svg
+							viewBox="0 0 24 24"
+							class="h-4 w-4"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							><circle cx="12" cy="12" r="4" /><path
+								d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
+							/></svg
+						>
+					{/if}
+				</button>
 				{#each links as l (l.href)}
 					<a
 						href={l.href}

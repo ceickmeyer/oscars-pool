@@ -57,7 +57,7 @@
 		<button
 			onclick={() => (tab = t.id)}
 			class="flex-1 rounded-sm px-3 py-1.5 {tab === t.id
-				? 'bg-ayu-gold font-semibold text-ayu-bg'
+				? 'bg-ayu-gold font-semibold text-black'
 				: 'text-ayu-muted hover:text-white'}">{t.label}</button
 		>
 	{/each}
@@ -158,7 +158,7 @@
 								<button
 									disabled={busy !== null}
 									class="w-full rounded-lg border px-3 py-3 text-left transition disabled:opacity-60 {won
-										? 'border-ayu-gold bg-ayu-gold text-ayu-bg'
+										? 'border-ayu-gold bg-ayu-gold text-black'
 										: 'border-ayu-border bg-ayu-bg text-white hover:border-ayu-gold'}"
 								>
 									<span class="block text-sm font-semibold">{won ? '🏆 ' : ''}{n.name}</span>
@@ -206,7 +206,7 @@
 			</label>
 			<button
 				disabled={busy !== null}
-				class="rounded-lg bg-ayu-gold px-4 py-2 text-sm font-bold text-ayu-bg disabled:opacity-50"
+				class="rounded-lg bg-ayu-gold px-4 py-2 text-sm font-bold text-black disabled:opacity-50"
 				>Save</button
 			>
 		</form>

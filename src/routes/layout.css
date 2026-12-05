@@ -63,6 +63,56 @@
 
 	/* Submitted/success card background */
 	--color-green-900: #1d1809;
+
+	/* Pale gold for text on the red carpet and chat leader lines */
+	--color-ayu-gold-light: #f3e09c;
+}
+
+/*
+ * Light theme: same Academy palette on warm paper. Only the tokens change;
+ * "white" is the text colour throughout the app, so in light mode it becomes
+ * ink. Text that sits on a fixed fill (gold buttons, the red carpet, red
+ * buttons) uses text-black or text-[#fff] so it reads the same in both.
+ */
+:root[data-theme='light'] {
+	color-scheme: light;
+	--color-white: #1c1a15;
+	--color-ayu-bg: #f6f2e8;
+	--color-ayu-surface: #fffdf8;
+	--color-ayu-surface2: #ede7d8;
+	--color-ayu-border: #d8d0bd;
+	--color-ayu-muted: #6b675e;
+	--color-ayu-text: #1c1a15;
+	--color-ayu-gold: #8c6a1c;
+	--color-ayu-gold-light: #8c6a1c;
+	--color-ayu-silver: #9a9ca3;
+	--color-ayu-bronze: #8f5c2c;
+	--color-ayu-blue: #3d3427;
+	--color-ayu-green: #7a5a10;
+	--color-ayu-purple: #9b4943;
+	--color-ayu-red: #b3262d;
+
+	--color-zinc-950: #fffdf8;
+	--color-zinc-900: #f6f2e8;
+	--color-zinc-800: #ede7d8;
+	--color-zinc-700: #d8d0bd;
+	--color-zinc-600: #aaa496;
+	--color-zinc-500: #858072;
+	--color-zinc-400: #5f5b52;
+	--color-zinc-300: #48443c;
+	--color-zinc-200: #34312b;
+	--color-zinc-100: #1c1a15;
+
+	/* Cards: submitted (pale gold), incomplete-ballot warning (pale red) */
+	--color-green-900: #f4ead0;
+	--color-red-950: #fbe5e3;
+	--color-red-900: #e8b4b0;
+	--color-red-300: #a3363a;
+	--color-red-200: #8f2227;
+}
+
+:root {
+	color-scheme: dark;
 }
 
 body {
@@ -84,6 +134,10 @@ body {
 	-webkit-background-clip: text;
 	background-clip: text;
 	color: transparent;
+}
+/* Pale gold vanishes on paper: a deeper gradient for light mode. */
+:root[data-theme='light'] .text-gold-gradient {
+	background-image: linear-gradient(135deg, #a8842c 0%, #6e5214 100%);
 }
 
 /* Wide-tracked uppercase headings, Academy style */

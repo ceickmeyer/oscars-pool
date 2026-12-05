@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { flip } from 'svelte/animate';
+	import Results from '$components/Results.svelte';
 	import { isComplete, ordinal, pickCeiling, pickScore } from '$lib/scoring';
 	import type { CategoryWithNominees, Pick } from '$lib/types';
 
@@ -106,7 +107,7 @@
 				.join(' · ')}{missing.length > 4 ? ` · +${missing.length - 4} more` : ''}
 		</p>
 		{#if !data.locked}
-			<span class="mt-3 inline-block rounded-lg bg-ayu-red px-4 py-2 text-sm font-bold text-white"
+			<span class="mt-3 inline-block rounded-lg bg-ayu-red px-4 py-2 text-sm font-bold text-[#fff]"
 				>Finish my ballot →</span
 			>
 		{/if}
@@ -151,11 +152,11 @@
 				<p class="text-xs font-semibold tracking-widest text-[#f3e09c] uppercase">
 					{data.upNext.hostSet ? '🎤 Being presented now' : '⏭ Up next (probably)'}
 				</p>
-				<span class="text-xs text-white/80"
+				<span class="text-xs text-[#fff]/80"
 					>{upNextCat.points_first + upNextCat.points_second} pts possible</span
 				>
 			</div>
-			<h2 class="text-xl text-white">{upNextCat.name}</h2>
+			<h2 class="text-xl text-[#fff]">{upNextCat.name}</h2>
 		</div>
 
 		<!-- Nominees on black, for contrast -->
@@ -187,7 +188,7 @@
 					{#if others.length}
 						<div class="mt-1.5 flex flex-wrap gap-1">
 							{#each others as o (o.name)}
-								<span class="rounded-sm bg-black/60 px-2 py-0.5 text-xs text-zinc-100"
+								<span class="rounded-sm bg-ayu-bg/70 px-2 py-0.5 text-xs text-zinc-100"
 									>{o.name} <span class="font-semibold text-ayu-gold">+{o.pts}</span></span
 								>
 							{/each}
@@ -202,20 +203,14 @@
 			{/if}
 		</div>
 	</section>
-{:else if data.announced > 0 && data.announced === data.total}
-	<section class="mb-6 rounded-2xl border border-ayu-gold/50 bg-amber-900 p-5 text-center">
-		<p class="text-3xl">🎬</p>
-		<p class="text-lg font-bold text-white">That's a wrap!</p>
-		{#if me}<p class="text-sm text-ayu-gold">
-				You finished {ordinal(me.rank)} with {me.score} points.
-			</p>{/if}
-	</section>
+{:else if data.results}
+	<Results results={data.results} rows={data.rows} />
 {/if}
 
 <!-- ── Standings ───────────────────────────────────────────────────────── -->
 <div class="mb-3 flex items-center justify-between gap-3">
 	<h1 class="text-xl font-bold text-white">
-		Standings
+		{data.results ? 'Final standings' : 'Standings'}
 		{#if me}<span class="ml-1 text-sm font-normal text-ayu-muted"
 				>you're {ordinal(me.rank)} of {data.rows.length}</span
 			>{/if}
@@ -226,14 +221,14 @@
 				href="?view=friends"
 				data-sveltekit-noscroll
 				class="rounded-sm px-3 py-1 {data.view === 'friends'
-					? 'bg-ayu-gold font-semibold text-ayu-bg'
+					? 'bg-ayu-gold font-semibold text-black'
 					: 'text-ayu-muted hover:text-white'}">Friends</a
 			>
 			<a
 				href="?view=all"
 				data-sveltekit-noscroll
 				class="rounded-sm px-3 py-1 {data.view === 'all'
-					? 'bg-ayu-gold font-semibold text-ayu-bg'
+					? 'bg-ayu-gold font-semibold text-black'
 					: 'text-ayu-muted hover:text-white'}">Everyone</a
 			>
 		</div>
@@ -391,7 +386,7 @@
 						</div>
 						<span
 							class="shrink-0 rounded-sm px-2.5 py-0.5 text-sm font-bold {pts > 0
-								? 'bg-ayu-gold text-ayu-bg'
+								? 'bg-ayu-gold text-black'
 								: 'bg-ayu-surface2 text-ayu-muted'}">+{pts}</span
 						>
 					</div>

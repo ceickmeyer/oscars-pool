@@ -231,7 +231,7 @@
 							{#if winners}
 								<span
 									class="rounded-sm px-2 py-0.5 font-bold {earned > 0
-										? 'bg-ayu-gold text-ayu-bg'
+										? 'bg-ayu-gold text-black'
 										: 'bg-ayu-surface2 text-ayu-muted'}">+{earned}</span
 								>
 							{:else if saving[cat.id] === 'saving'}
@@ -272,7 +272,7 @@
 									aria-pressed={isFirst}
 									aria-label="1st pick: {n.name}"
 									class="{btn} {isFirst
-										? 'pop border-ayu-gold bg-ayu-gold text-ayu-bg'
+										? 'pop border-ayu-gold bg-ayu-gold text-black'
 										: 'border-ayu-border text-ayu-muted hover:border-ayu-gold hover:text-ayu-gold'} disabled:cursor-default"
 								>
 									{isFirst ? cat.points_first : '1st'}
@@ -283,7 +283,7 @@
 									aria-pressed={isSecond}
 									aria-label="2nd pick: {n.name}"
 									class="{btn} {isSecond
-										? 'pop border-ayu-silver bg-ayu-silver text-ayu-bg'
+										? 'pop border-ayu-silver bg-ayu-silver text-black'
 										: 'border-ayu-border text-ayu-muted hover:border-ayu-silver hover:text-ayu-silver'} disabled:cursor-default"
 								>
 									{isSecond ? cat.points_second : '2nd'}
@@ -336,7 +336,7 @@
 		<button
 			onclick={submitBallot}
 			disabled={completeCount < categories.length || submitting}
-			class="w-full rounded-xl bg-ayu-gold py-3.5 text-lg font-bold text-ayu-bg transition hover:brightness-110 disabled:opacity-30"
+			class="w-full rounded-xl bg-ayu-gold py-3.5 text-lg font-bold text-black transition hover:brightness-110 disabled:opacity-30"
 		>
 			{submitting ? 'Submitting…' : 'Submit ballot'}
 		</button>

@@ -1,6 +1,14 @@
 import { redirect } from '@sveltejs/kit';
 import { pickScore, rankStandings, withMovement } from '$lib/scoring';
-import { isLocked, loadRivalIds, loadSettings, loadStandings, upNextId } from '$lib/server/pool';
+import { computeResults } from '$lib/server/results';
+import {
+	isLocked,
+	loadWinners,
+	loadRivalIds,
+	loadSettings,
+	loadStandings,
+	upNextId
+} from '$lib/server/pool';
 
 export async function load({ locals, url }) {
 	const me = locals.player?.id ?? null;
@@ -58,8 +66,20 @@ export async function load({ locals, url }) {
 		};
 	}
 
+	// ── Final results, once every category is in ────────────────────────────
+	const finished = total > 0 && announced === total;
+	const results = finished
+		? computeResults({
+				players,
+				categories: ballot.categories,
+				picksByPlayer,
+				winners: await loadWinners()
+			})
+		: null;
+
 	return {
 		rows,
+		results,
 		latest,
 		announced,
 		total,

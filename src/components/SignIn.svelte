@@ -103,9 +103,9 @@
 		<div class="w-full max-w-sm rounded-2xl border border-ayu-border bg-ayu-surface p-6 shadow-2xl">
 			<p class="mb-1 text-center text-4xl">🏆</p>
 			{#if step === 'name'}
-				<h2 class="mb-1 text-center text-lg font-bold text-white">What's your name?</h2>
+				<h2 class="mb-1 text-center text-lg font-bold text-white">Enter your real name</h2>
 				<p class="mb-5 text-center text-xs text-ayu-muted">
-					New here? Type a name. Back again? Pick yours.
+					New here? Type your name. Back again? Pick yours.
 				</p>
 				<form
 					onsubmit={(e) => {
@@ -124,7 +124,7 @@
 							maxlength={32}
 							autocomplete="off"
 							aria-label="Your name"
-							placeholder="Your name or a pseudonym"
+							placeholder="Your real name"
 							class="w-full rounded-lg border border-ayu-border bg-ayu-bg px-4 py-3 text-white placeholder-ayu-muted focus:border-ayu-gold focus:outline-none"
 						/>
 						{#if suggestionsOpen && suggestions.length > 0}
@@ -149,7 +149,7 @@
 					<button
 						type="submit"
 						disabled={!name.trim() || loading}
-						class="mt-4 w-full rounded-lg bg-ayu-gold py-3 font-bold text-ayu-bg transition hover:brightness-110 disabled:opacity-40"
+						class="mt-4 w-full rounded-lg bg-ayu-gold py-3 font-bold text-black transition hover:brightness-110 disabled:opacity-40"
 					>
 						{loading ? '…' : 'Go'}
 					</button>
@@ -183,7 +183,7 @@
 					<button
 						type="submit"
 						disabled={pin.length !== 4 || loading}
-						class="mt-4 w-full rounded-lg bg-ayu-gold py-3 font-bold text-ayu-bg transition hover:brightness-110 disabled:opacity-40"
+						class="mt-4 w-full rounded-lg bg-ayu-gold py-3 font-bold text-black transition hover:brightness-110 disabled:opacity-40"
 					>
 						{loading ? '…' : step === 'pin-entry' ? 'Sign in' : 'Join the pool'}
 					</button>

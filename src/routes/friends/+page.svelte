@@ -90,7 +90,7 @@
 
 	<button
 		disabled={saving}
-		class="sticky bottom-20 mt-5 w-full rounded-lg bg-ayu-gold py-3 font-bold text-ayu-bg shadow-lg transition hover:brightness-110 disabled:opacity-50"
+		class="sticky bottom-20 mt-5 w-full rounded-lg bg-ayu-gold py-3 font-bold text-black shadow-lg transition hover:brightness-110 disabled:opacity-50"
 	>
 		{saving ? 'Saving…' : 'Save friends'}
 	</button>
