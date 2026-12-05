@@ -13,14 +13,14 @@ export async function load({ locals, url }) {
 	const [{ standings, latest, announced, total, players, picksByPlayer, byCat, ballot }, rivalIds] =
 		await Promise.all([loadStandings(me), me ? loadRivalIds(me) : Promise.resolve([])]);
 
-	// No rivals yet → show everyone, with a nudge to narrow it down.
-	const hasRivals = rivalIds.length > 0;
-	const view = url.searchParams.get('view') === 'all' || !hasRivals ? 'all' : 'rivals';
+	// No friends picked yet → show everyone, with a nudge to narrow it down.
+	const hasFriends = rivalIds.length > 0;
+	const view = url.searchParams.get('view') === 'all' || !hasFriends ? 'all' : 'friends';
 
 	let rows = standings;
-	if (view === 'rivals') {
+	if (view === 'friends') {
 		const keep = new Set([...rivalIds, me]);
-		// Re-rank within the group: "2nd of 5 rivals", not "14th of 40".
+		// Re-rank within the group: "2nd of 5 friends", not "14th of 40".
 		rows = withMovement(
 			rankStandings(standings.filter((s) => keep.has(s.player_id)).map((s) => ({ ...s })))
 		);
@@ -64,7 +64,7 @@ export async function load({ locals, url }) {
 		announced,
 		total,
 		view,
-		hasRivals,
+		hasFriends,
 		totalPlayers: standings.length,
 		upNext: nextCat
 			? { categoryId: nextCat.id, stakes, hostSet: settings.up_next_category_id === nextCat.id }

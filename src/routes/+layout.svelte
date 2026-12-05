@@ -29,7 +29,7 @@
 		if (diff === 0) {
 			timeLeft = '';
 			// The lock moment passed with this tab open: pull fresh data so the
-			// ballot goes read-only and rivals' picks appear.
+			// ballot goes read-only and friends' picks appear.
 			if (!lockReloaded) {
 				lockReloaded = true;
 				invalidateAll();
@@ -236,10 +236,10 @@
 										>My picks</a
 									>
 									<a
-										href="/rivals"
+										href="/friends"
 										onclick={() => (menuOpen = false)}
 										class="block px-4 py-2.5 text-xs text-zinc-300 hover:bg-ayu-surface2 hover:text-white"
-										>Pick rivals</a
+										>Pick friends</a
 									>
 								{/if}
 								<button

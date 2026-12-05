@@ -30,6 +30,6 @@ export const actions = {
 				.insert(ids.map((rival_id) => ({ player_id: me, rival_id })));
 			if (ins.error) return fail(500, { message: 'Could not save.' });
 		}
-		redirect(303, '/leaderboard?view=rivals');
+		redirect(303, '/leaderboard?view=friends');
 	}
 };

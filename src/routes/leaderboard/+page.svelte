@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { flip } from 'svelte/animate';
-	import { ordinal, pickCeiling, pickScore } from '$lib/scoring';
+	import { isComplete, ordinal, pickCeiling, pickScore } from '$lib/scoring';
 	import type { CategoryWithNominees, Pick } from '$lib/types';
 
 	let { data } = $props();
@@ -76,7 +76,42 @@
 	}
 
 	let showAllComing = $state(false);
+
+	// Categories on my ballot still missing a 1st or 2nd pick.
+	const missing = $derived(
+		data.player ? data.ballot.categories.filter((c) => !isComplete(myPicks.get(c.id))) : []
+	);
 </script>
+
+<!-- ── Incomplete ballot warning ──────────────────────────────────────── -->
+{#if missing.length}
+	<a
+		href={data.locked ? `/players/${data.player?.id}` : '/ballot'}
+		class="mb-6 block rounded-2xl border-2 border-ayu-red bg-red-950 px-4 py-4 shadow-lg shadow-red-900/40 transition hover:brightness-125"
+	>
+		<p class="flex items-center gap-2 text-lg font-bold text-white">
+			<span class="text-2xl">⚠️</span>
+			{data.locked ? 'Your ballot was incomplete' : 'Your ballot is incomplete!'}
+		</p>
+		<p class="mt-1 text-sm text-red-200">
+			{missing.length} of {data.ballot.categories.length}
+			{data.ballot.categories.length === 1 ? 'category is' : 'categories are'} missing a pick{data.locked
+				? ", so those can't score."
+				: '. Empty picks score nothing.'}
+		</p>
+		<p class="mt-1 truncate text-xs text-red-300/80">
+			{missing
+				.slice(0, 4)
+				.map((c) => c.name)
+				.join(' · ')}{missing.length > 4 ? ` · +${missing.length - 4} more` : ''}
+		</p>
+		{#if !data.locked}
+			<span class="mt-3 inline-block rounded-lg bg-ayu-red px-4 py-2 text-sm font-bold text-white"
+				>Finish my ballot →</span
+			>
+		{/if}
+	</a>
+{/if}
 
 {#snippet pickChips(cat: CategoryWithNominees)}
 	{@const p = myPicks.get(cat.id)}
@@ -185,14 +220,14 @@
 				>you're {ordinal(me.rank)} of {data.rows.length}</span
 			>{/if}
 	</h1>
-	{#if data.hasRivals}
+	{#if data.hasFriends}
 		<div class="flex rounded-sm border border-ayu-border bg-ayu-surface p-0.5 text-xs">
 			<a
-				href="?view=rivals"
+				href="?view=friends"
 				data-sveltekit-noscroll
-				class="rounded-sm px-3 py-1 {data.view === 'rivals'
+				class="rounded-sm px-3 py-1 {data.view === 'friends'
 					? 'bg-ayu-gold font-semibold text-ayu-bg'
-					: 'text-ayu-muted hover:text-white'}">Rivals</a
+					: 'text-ayu-muted hover:text-white'}">Friends</a
 			>
 			<a
 				href="?view=all"
@@ -205,12 +240,12 @@
 	{/if}
 </div>
 
-{#if !data.hasRivals && data.totalPlayers > 3}
+{#if !data.hasFriends && data.totalPlayers > 3}
 	<a
-		href="/rivals"
+		href="/friends"
 		class="mb-4 block rounded-xl border border-ayu-blue/30 bg-ayu-blue/10 px-4 py-2.5 text-xs text-ayu-blue hover:bg-ayu-blue/20"
 	>
-		👀 Pick the people you're up against, and the board shows just them →
+		👀 Pick your friends, and the board shows just them →
 	</a>
 {/if}
 
@@ -363,7 +398,7 @@
 					{@render pickChips(cat)}
 					{#if gr && data.locked}
 						<p class="mt-1.5 text-xs text-ayu-muted">
-							{gr.scored} of {gr.of}{data.view === 'rivals' ? ' in your group' : ''} scored here
+							{gr.scored} of {gr.of}{data.view === 'friends' ? ' in your group' : ''} scored here
 						</p>
 					{/if}
 				</div>
